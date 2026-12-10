@@ -18,8 +18,8 @@ using System.Windows.Forms;
 [assembly: AssemblyDescription("자주 쓰는 문장을 눌러서 복사하는 프로그램")]
 [assembly: AssemblyCompany("Lee Sang Il")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Lee Sang Il")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 namespace Phrase231
 {
@@ -672,7 +672,7 @@ namespace Phrase231
                 if (l == "" && t == "") continue;
                 if (t == "") { lb.SelectedIndex = i; tText.Focus(); MessageBox.Show(this, "\"" + l + "\"의 복사될 문장을 입력해 주세요.", Text); return; }
                 if (l == "") l = t.Length > 24 ? t.Substring(0, 24) + "…" : t;
-                clean.Add(new Phrase(l, work[i].Text.TrimEnd()));
+                clean.Add(new Phrase(l, work[i].Text.TrimEnd(new char[0])));
             }
             try { Store.Save(clean); }
             catch (Exception ex) { MessageBox.Show(this, "저장하지 못했어요: " + ex.Message, Text); return; }
